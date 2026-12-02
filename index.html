@@ -1,0 +1,92 @@
+<html>
+	<head>
+		<title> GST Calci App </title>
+		<style>
+			* {
+				font-size: 40px;
+				text-align:center;
+			}
+			body {
+				background-color: linen;
+			}
+		</style>
+	</head>
+	<body>
+		<h1> GST Calci </h1>
+		<form onsubmit="find()">
+			<input type="number"
+				step="0.01"
+				id="amt"
+				placeholder="Enter Amount"
+			/>
+			<br/><br/>
+			<input type="number"
+				step="0.01"
+				id="gst"
+				placeholder="Enter GST Percentange"
+			/>
+			<br/><br/>
+			<input type="submit"
+				value="Find"
+			/>
+		</form>
+			<h2 id="msg"></h2>
+
+		<script>
+			function find()
+			{
+				event.preventDefault();
+
+				let amt = document.getElementById("amt");	
+				let gst = document.getElementById("gst");	
+				let msg = document.getElementById("msg");
+
+				if (amt.value === "")
+				{
+					alert("amt shud not be empty");
+					amt.focus();
+					msg.textContent = "";
+					return;
+				}	
+
+				let a = parseFloat(amt.value);
+
+				if (a < 10)
+				{
+					alert("amt shud be minimum Rs 10");
+					amt.focus();
+					msg.textContent = "";
+					return;
+				}
+
+				if (gst.value === "")
+				{
+					alert("gst shud not be empty");
+					gst.focus();
+					msg.textContent = "";
+					return;
+				}	
+
+				let g = parseFloat(gst.value);
+
+				if (g < 0)
+				{
+					alert("gst can be minimum 0%");
+					gst.focus();
+					msg.textContent = "";
+					return;
+				}
+
+				let fa = a + (a * (g / 100));
+				let ans = "Final Amt including GST = " + fa.toFixed(2);
+				msg.textContent = ans;
+			}
+		</script>
+	</body>
+</html>
+
+
+
+
+
+
